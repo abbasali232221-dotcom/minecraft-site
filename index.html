@@ -1,0 +1,391 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SyphonMC Store - Rank 1 Booster</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #0a0a2e 0%, #1a1a4e 50%, #0f0f3a 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 40px 0;
+            background: rgba(0, 162, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(0, 162, 255, 0.3);
+        }
+
+        .server-logo {
+            font-family: 'Orbitron', monospace;
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #00d4ff, #0099cc, #00bfff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            text-shadow: 0 0 30px rgba(0, 162, 255, 0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 20px #00d4ff); }
+            to { filter: drop-shadow(0 0 30px #0099cc); }
+        }
+
+        .server-ip {
+            font-size: 1.5rem;
+            color: #00d4ff;
+            font-weight: 500;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .server-ip:hover {
+            color: #ffffff;
+            text-shadow: 0 0 10px #00d4ff;
+        }
+
+        .discord-btn {
+            display: inline-block;
+            background: linear-gradient(45deg, #7289da, #5865f2);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(114, 137, 218, 0.4);
+        }
+
+        .discord-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(114, 137, 218, 0.6);
+        }
+
+        /* Ranks Section */
+        .ranks-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .rank-card {
+            background: rgba(0, 162, 255, 0.15);
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(0, 162, 255, 0.4);
+            border-radius: 25px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            height: 100%;
+        }
+
+        .rank-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 162, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .rank-card:hover::before {
+            left: 100%;
+        }
+
+        .rank-card:hover {
+            transform: translateY(-10px);
+            border-color: #00d4ff;
+            box-shadow: 0 25px 50px rgba(0, 162, 255, 0.3);
+        }
+
+        .rank-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 25px;
+            background: linear-gradient(45deg, #00d4ff, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .rank-icon {
+            font-size: 4rem;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #00d4ff;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .features-list li {
+            padding: 12px 0;
+            padding-left: 40px;
+            position: relative;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+
+        .features-list li:hover {
+            color: #00d4ff;
+        }
+
+        .features-list li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: #00d4ff;
+            font-size: 1.5rem;
+            animation: sparkle 1.5s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .discord-perks {
+            background: rgba(114, 137, 218, 0.2);
+            border: 1px solid rgba(114, 137, 218, 0.4);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .discord-perks h4 {
+            color: #7289da;
+            margin-bottom: 10px;
+            font-family: 'Orbitron', monospace;
+        }
+
+        .boost-indicator {
+            display: inline-block;
+            background: linear-gradient(45deg, #00ff88, #00cc66);
+            color: #000;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0, 255, 136, 0.4);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 60px;
+            border-top: 1px solid rgba(0, 162, 255, 0.3);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #00d4ff;
+            border-radius: 50%;
+            animation: float 6s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .server-logo {
+                font-size: 2.5rem;
+            }
+            
+            .ranks-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .rank-card {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <header class="header">
+            <h1 class="server-logo">SyphonMC</h1>
+            <div class="server-ip" onclick="copyIP()">
+                <i class="fas fa-server"></i> play.syphonmc.fun
+            </div>
+            <a href="https://discord.gg/289zSYVH" target="_blank" class="discord-btn">
+                <i class="fab fa-discord"></i> Join Discord
+            </a>
+        </header>
+
+        <section class="ranks-section">
+            <!-- Rank 1: Booster -->
+            <div class="rank-card">
+                <div class="boost-indicator">BOOSTER RANK</div>
+                <div class="rank-icon">
+                    <i class="fas fa-gem"></i>
+                </div>
+                <h2 class="rank-title">Rank 1</h2>
+                
+                <ul class="features-list">
+                    <li>/enderchest</li>
+                    <li>/workbench</li>
+                    <li>/trash</li>
+                    <li>/nick</li>
+                    <li>Booster Kit (2d cooldown)</li>
+                    <li>/sethome x2</li>
+                </ul>
+
+                <div class="discord-perks">
+                    <h4><i class="fab fa-discord"></i> Discord Perks :crystal:</h4>
+                    <ul class="features-list">
+                        <li>@unknown-role</li>
+                        <li>Exclusive Chat & No Chat Cooldown</li>
+                        <li>Image Perms In all Channels</li>
+                        <li>Ticket Priority Claim At Boost</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Rank 2: Booster+ -->
+            <div class="rank-card">
+                <div class="boost-indicator">BOOSTER+ RANK</div>
+                <div class="rank-icon">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <h2 class="rank-title">Rank 2</h2>
+                
+                <ul class="features-list">
+                    <li>All Booster perks</li>
+                    <li>Claim Booster+ and booster kit (2d cooldown)</li>
+                    <li>One Effect of your choice (one time claimable)</li>
+                    <li>/enderchest</li>
+                    <li>/workbench</li>
+                    <li>/anvil</li>
+                    <li>/trash</li>
+                    <li>/nick (Claim At Boost Twice)</li>
+                </ul>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p><strong>SyphonMC</strong> - The ultimate Minecraft experience</p>
+            <p>Server IP: <span style="color: #00d4ff;">play.syphonmc.fun</span></p>
+        </footer>
+    </div>
+
+    <script>
+        // Copy IP to clipboard
+        function copyIP() {
+            navigator.clipboard.writeText('play.syphonmc.fun').then(() => {
+                const ipElement = document.querySelector('.server-ip');
+                const originalText = ipElement.innerHTML;
+                ipElement.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                setTimeout(() => {
+                    ipElement.innerHTML = originalText;
+                }, 2000);
+            });
+        }
+
+        // Floating particles
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            particle.style.animationDelay = Math.random() * 2 + 's';
+            document.getElementById('particles').appendChild(particle);
+
+            setTimeout(() => {
+                particle.remove();
+            }, 8000);
+        }
+
+        // Create particles periodically
+        setInterval(createParticle, 300);
+
+        // Mouse trail effect
+        document.addEventListener('mousemove', (e) => {
+            const particle = document.createElement('div');
+            particle.style.position = 'fixed';
+            particle.style.left = e.clientX + 'px';
+            particle.style.top = e.clientY + 'px';
+            particle.style.width = '6px';
+            particle.style.height = '6px';
+            particle.style.background = 'rgba(0, 212, 255, 0.6)';
+            particle.style.borderRadius = '50%';
+            particle.style.pointerEvents = 'none';
+            particle.style.zIndex = '9999';
+            particle.style.transition = 'all 0.5s ease-out';
+            document.body.appendChild(particle);
+
+            setTimeout(() => {
+                particle.style.transform = 'scale(0)';
+                particle.style.opacity = '0';
+                setTimeout(() => particle.remove(), 500);
+            }, 100);
+        });
+    </script>
+</body>
+</html>
